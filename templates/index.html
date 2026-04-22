@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>COVID-19 Risk Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .radio-group {
+            margin-top: 5px;
+        }
+        .radio-group input {
+            width: auto;
+        }
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🦠 COVID-19 Risk Prediction</h2>
+
+    <form action="/predict" method="POST" onsubmit="return validateForm();">
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Body Temperature (°F)</label>
+        <input type="number" step="0.1" name="body_temperature" required>
+
+        <label>Gender</label>
+        <select name="gender">
+            <option value="1">Male</option>
+            <option value="0">Female</option>
+        </select>
+
+        <label>Dry Cough</label>
+        <div class="radio-group">
+            <input type="radio" name="dry_cough" value="1"> Yes
+            <input type="radio" name="dry_cough" value="0"> No
+        </div>
+
+        <label>Sore Throat</label>
+        <div class="radio-group">
+            <input type="radio" name="sore_throat" value="1"> Yes
+            <input type="radio" name="sore_throat" value="0"> No
+        </div>
+
+        <label>Fatigue</label>
+        <div class="radio-group">
+            <input type="radio" name="fatigue" value="1"> Yes
+            <input type="radio" name="fatigue" value="0"> No
+        </div>
+
+        <label>Headache</label>
+        <div class="radio-group">
+            <input type="radio" name="headache" value="1"> Yes
+            <input type="radio" name="headache" value="0"> No
+        </div>
+
+        <label>Shortness of Breath</label>
+        <div class="radio-group">
+            <input type="radio" name="shortness_of_breath" value="1"> Yes
+            <input type="radio" name="shortness_of_breath" value="0"> No
+        </div>
+
+        <label>Chest Pain</label>
+        <div class="radio-group">
+            <input type="radio" name="chest_pain" value="1"> Yes
+            <input type="radio" name="chest_pain" value="0"> No
+        </div>
+
+        <label>Loss of Smell</label>
+        <div class="radio-group">
+            <input type="radio" name="loss_of_smell" value="1"> Yes
+            <input type="radio" name="loss_of_smell" value="0"> No
+        </div>
+
+        <label>Loss of Taste</label>
+        <div class="radio-group">
+            <input type="radio" name="loss_of_taste" value="1"> Yes
+            <input type="radio" name="loss_of_taste" value="0"> No
+        </div>
+
+        <label>Travel History</label>
+        <div class="radio-group">
+            <input type="radio" name="travel_history" value="1"> Yes
+            <input type="radio" name="travel_history" value="0"> No
+        </div>
+
+        <label>Contact with COVID Patient</label>
+        <div class="radio-group">
+            <input type="radio" name="contact_with_patient" value="1"> Yes
+            <input type="radio" name="contact_with_patient" value="0"> No
+        </div>
+
+        <label>Comorbidity (Diabetes, BP, etc.)</label>
+        <div class="radio-group">
+            <input type="radio" name="comorbidity" value="1"> Yes
+            <input type="radio" name="comorbidity" value="0"> No
+        </div>
+
+        <button type="submit">Predict Risk</button>
+
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    const requiredFields = ['dry_cough', 'sore_throat', 'fatigue', 'headache', 
+                           'shortness_of_breath', 'chest_pain', 'loss_of_smell', 
+                           'loss_of_taste', 'travel_history', 'contact_with_patient', 'comorbidity'];
+    
+    for (let field of requiredFields) {
+        if (!document.querySelector(`input[name="${field}"]:checked`)) {
+            alert(`Please select an option for ${field.replace(/_/g, ' ')}`);
+            return false;
+        }
+    }
+    return true;
+}
+</script>
+
+</body>
+</html>
+
