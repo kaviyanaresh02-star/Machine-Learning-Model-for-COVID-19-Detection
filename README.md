@@ -60,18 +60,18 @@ The dataset was preprocessed to handle missing values, encode categorical variab
 ## Project Structure
 `
 Covid19ML/
-+-- app.py                 # Flask application
-+-- covid19(K).ipynb       # Jupyter notebook for data analysis and model training
-+-- requirements.txt       # Python dependencies
-+-- model/
-¦   +-- model.pkl          # Trained Random Forest model
-+-- static/
-¦   +-- css/
-¦       +-- style.css      # CSS styles
-+-- templates/
-¦   +-- index.html         # Main form page
-¦   +-- result.html        # Result display page
-+-- README.md              # This file
+    -- app.py                 # Flask application
+    -- covid19(K).ipynb       # Jupyter notebook for data analysis and model training
+    -- requirements.txt       # Python dependencies
+    -- model/
+       -- model.pkl          # Trained Random Forest model
+    -- static/
+      -- css/
+         -- style.css      # CSS styles
+   -- templates/
+         -- index.html         # Main form page
+         -- result.html        # Result display page
+   -- README.md              # This file
 `
 
 ## Contributing
